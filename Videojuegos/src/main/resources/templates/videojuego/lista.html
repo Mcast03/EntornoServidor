@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tienda</title>
+<link rel="stylesheet" type="text/css" th:href="@{/css/estilos.css}">
+</head>
+<body>
+	<header th:replace="~{fragmentos/comun :: cabeza}">Cabeza</header>
+	<h1>Videojuegos de la tienda</h1>
+	<form th:action="@{videojuegos}" method="get">
+	<label>Genero
+		<select name="genero">
+			<option value="">Elige una opcion</option>
+				<option th:each ="g : ${generos}"
+				th:value="${g}"
+				th:text="${g}">
+				</option>
+			</select>
+		</select>
+	</label>
+		<label>Solo en Oferta
+				<input type="checkbox" name="enOferta"/>
+		</label>
+		
+		<button type="submit">Filtrar</button>
+	</form>
+	<table border=1px th:unless="${#lists.isEmpty(juegos)}">
+		<thead>
+			<tr>
+				<th>Titulo</th>
+				<th>Año</th>
+				<th>Género</th>
+				<th>Ventas</th>
+				<th>En Oferta</th>
+				<th colspan="2">Acciones</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="juego : ${juegos}">
+				<td><a th:text="${juego.titulo}" th:href="@{videojuegos/{id} (id = ${juego.id})}"></a></td>
+				<td th:text="${juego.anio}"></td>
+				<td th:text="${juego.genero}"></td>
+				<td th:text="${juego.ventas}"></td>
+				<td th:text="${juego.enOferta}? 'Si':'No'"></td>
+				<td><a th:text="Editar"  th:href="@{videojuegos/editar/{id} (id = ${juego.id})}"></a></td>
+				<td>
+					<form th:action="@{videojuegos/borrar/{id} (id = ${juego.id})}" method="post">
+						<button type="submit">Borrar</button>
+					</form>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<h1 th:if="${#lists.isEmpty(juegos)}">No hay resultado con esas caracteristicas</h1>
+	<footer th:replace="~{fragmentos/comun :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Cazadores del Vacío', 2019, 8200000, false, 'ACCION');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('La isla de Brumo', 2022, 1400000, true, 'AVENTURA');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Liga de Cristal', 2021, 3100000, false, 'DEPORTES');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Torres de Hierro', 2023, 960000, true, 'ESTRATEGIA');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Crónicas de Alderan', 2020, 5700000, false, 'RPG');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Operación Relámpago', 2024, 2300000, true, 'ACCION');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('El mapa de Kiru', 2018, 770000, false, 'AVENTURA');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Copa Pixel 2024', 2024, 1900000, true, 'DEPORTES');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Imperio de Arena', 2017, 1250000, false, 'ESTRATEGIA');
+INSERT INTO videojuego (titulo, anio, ventas, en_oferta, genero) VALUES ('Runas del Norte', 2023, 4400000, true, 'RPG');

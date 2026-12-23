@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title th:text="${juego.titulo}"></title>
+<link rel="stylesheet" type="text/css" th:href="@{/css/estilos.css}">
+</head>
+	<header th:replace="~{fragmentos/comun :: cabeza}">Cabeza</header>
+
+<body>
+	<h1 th:text="${juego.titulo}"></h1>
+	<ul>
+		<li th:text="|Año: ${juego.anio}|"></li>
+		<li th:text="|Genero: ${juego.genero}|"></li>
+		<li th:text="|Ventas: ${juego.ventas} copias|"></li>
+	</ul>
+	<p th:text="${juego.enOferta}? 'Este juego esta en oferta':'Este juego ya no esta en oferta'"></p>
+		<footer th:replace="~{fragmentos/comun :: pie}"></footer>
+	
+</body>
+</html>
